@@ -1,0 +1,4 @@
+# Keep personal trackers out of the repository
+*.csv
+!sample.csv
+.claude/

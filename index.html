@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Invaders</title>
+<meta name="claude:search" content="A retro arcade shooter, in the style of Space Invaders, where every job application is an alien and every week is a wave. Play the sample data or load your own job tracker CSV, then leave with a follow-up list, stats and a share card. Coral page with a violet arcade cabinet and pixel aliens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Job Invaders</h1>
+  <p>Every application is an alien. Every week is a wave.</p>
+</header>
+
+<main>
+<div class="band play">
+  <section class="cabinet" aria-label="Game">
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <span id="wave">Wave 1</span>
+      <span id="lives" role="img" aria-label="3 lives"></span>
+    </div>
+    <div class="screen">
+      <canvas id="game" width="960" height="1120" tabindex="0" aria-label="Game screen. Arrow keys move, Space shoots, P pauses. The same applications are listed in the table below."></canvas>
+      <div id="overlay" role="dialog" aria-label="Job Invaders" tabindex="-1"></div>
+    </div>
+    <button id="ticker" data-act="card" disabled>Hit an alien to see the job</button>
+    <div class="controls">
+      <button id="pause" data-act="pause">Pause</button>
+      <button id="sound" data-act="sound" aria-pressed="false">Sound off</button>
+      <button id="calm" data-act="calm" aria-pressed="false">Calm mode off</button>
+    </div>
+  </section>
+
+  <aside>
+    <h2>Follow-up list</h2>
+    <p id="followNote"></p>
+    <div class="row">
+      <button data-act="addAll" id="addAll">Add all overdue</button>
+      <button data-act="copyList" id="copyList">Copy list</button>
+    </div>
+    <ul id="follow"></ul>
+  </aside>
+</div>
+
+<section class="band who">
+  <h2>Who you're shooting</h2>
+  <ul id="legend"></ul>
+</section>
+
+<section class="band list">
+  <h2>All applications</h2>
+  <p id="source"></p>
+  <div class="row">
+    <label>Search <input id="search" type="search" placeholder="Company or role" autocomplete="off"></label>
+    <label>Status <select id="filter"></select></label>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Applied</th><th>Waiting</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button id="more" data-act="more">Show more</button>
+</section>
+
+<section class="band own">
+  <h2>Use your own tracker</h2>
+  <div class="cols">
+    <div>
+      <p>Export your tracker as a CSV with these columns. In Google Sheets, open the tab with one application per row, then choose File, Download, Comma-separated values.</p>
+      <p><b>Needed:</b> Company, Role, Date Applied, Status<br><b>Optional:</b> Platform, Location</p>
+      <p>Your file is read in this browser and never uploaded. Other columns, such as notes, are ignored.</p>
+    </div>
+    <div class="drop" id="drop">
+      <p>Drop a CSV here</p>
+      <button data-act="pick">Choose a CSV</button>
+      <button data-act="sample">Use the sample data</button>
+      <p id="loadMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+<input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
